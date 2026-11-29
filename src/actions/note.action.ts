@@ -23,3 +23,40 @@ export async function createNote(formData: FormData) {
 
     redirect("/notes");
 }
+
+export async function updateNote(id: string, formData: FormData) {
+    const title = formData.get("title");
+    const content = formData.get("content");
+
+    if (typeof title !== "string" || typeof content !== "string" || !title.trim() || !content.trim()) {
+        throw new Error("Title and content are required!");
+    }
+
+    await prisma.note.update({
+        where: {
+            id,
+        },
+        data: {
+            title: title.trim(),
+            content: content.trim(),
+        },
+    });
+
+    revalidatePath("/notes");
+    revalidatePath(`/notes/${id}`);
+
+    redirect(`/notes/${id}`);
+}
+
+export async function deleteNote(id: string) {
+    await prisma.note.delete({
+        where: {
+            id,
+        },
+    });
+
+    revalidatePath("/notes");
+    revalidatePath(`/notes/${id}`);
+
+    redirect("/notes");
+}
