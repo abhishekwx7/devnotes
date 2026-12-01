@@ -1,5 +1,6 @@
 import { createNote } from "@/actions/note.action";
 import Link from "next/link";
+import SubmitButton from "@/app/components/SubmitButton";
 
 export default function NewNotePage() {
   return (
@@ -42,12 +43,7 @@ export default function NewNotePage() {
             Cancel
           </Link>
 
-          <button
-            type="submit"
-            className="rounded-lg bg-blue-600 px-4 py-2 text-white hover:bg-blue-700"
-          >
-            Create Note
-          </button>
+          <SubmitButton label="Create Note" pendingLabel="Creating..." />
         </div>
       </form>
     </div>

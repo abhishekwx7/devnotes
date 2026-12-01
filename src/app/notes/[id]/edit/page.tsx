@@ -2,6 +2,7 @@ import { prisma } from "../../../../lib/prisma";
 import { notFound } from "next/navigation";
 import { updateNote } from "@/actions/note.action";
 import Link from "next/link";
+import SubmitButton from "../../../components/SubmitButton";
 
 interface EditNotePage {
   params: Promise<{ id: string }>;
@@ -62,12 +63,7 @@ export default async function EditNotePage({ params }: EditNotePage) {
             Cancel
           </Link>
 
-          <button
-            type="submit"
-            className="rounded-lg bg-blue-600 px-4 py-2 text-white hover:bg-blue-700"
-          >
-            Save Changes
-          </button>
+          <SubmitButton label="Save Changes" pendingLabel="Saving..." />
         </div>
       </form>
     </div>
