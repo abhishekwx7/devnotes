@@ -58,7 +58,7 @@ export default async function EditNotePage({ params }: EditNotePage) {
         </div>
 
         <div className="flex justify-end gap-3">
-          <Link href={`notes/${id}`} className="rounded-lg border px-4 py-2">
+          <Link href={`/notes/${id}`} className="rounded-lg border px-4 py-2">
             Cancel
           </Link>
 
